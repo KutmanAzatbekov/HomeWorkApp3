@@ -5,4 +5,9 @@
     <color name="orange">#FF9F0A</color>
     <color name="dark_grey">#333333</color>
     <color name="grey">#A5A5A5</color>
+    <color name="red">#DC366A</color>
+    <color name="blue">#4687F0</color>
+    <color name="dark">#28323B</color>
+    <color name="goluboy">#6443FB</color>
+    <color name="pink">#DC366A</color>
 </resources>

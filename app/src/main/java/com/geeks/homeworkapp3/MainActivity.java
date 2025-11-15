@@ -1,7 +1,9 @@
 package com.geeks.homeworkapp3;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -12,7 +14,9 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.button.MaterialButton;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends BaseActivity {
+
+    private Button historyButton;
 
     private TextView textView;
     private double x, y;
@@ -31,8 +35,17 @@ public class MainActivity extends AppCompatActivity {
 //            return insets;
 //        });
 
+        historyButton = findViewById(R.id.btn_history);
+        historyButton.setVisibility(View.GONE);
+
         textView = findViewById(R.id.text_view);
         initListeners();
+        historyButton.setOnClickListener(v -> {
+            Intent intent = new Intent(this, SecondActivity.class);
+            intent.putExtra("RESULT_KEY", textView.getText().toString());
+            startActivity(intent);
+            historyButton.setVisibility(View.GONE);
+        });
     }
 
     private void initListeners() {
@@ -98,23 +111,32 @@ public class MainActivity extends AppCompatActivity {
        } else {
            textView.append(text);
        }
+       if (historyButton.getVisibility() == View.VISIBLE){
+           historyButton.setVisibility(View.GONE);
+       }
        isOperationClick = false;
     }
 
     private void onOperationClick(View view){
+        int id = view.getId();
        if (view.getId() == R.id.btn_plus || view.getId() == R.id.btn_minus || view.getId() == R.id.btn_multiplication
        || view.getId() == R.id.btn_division){
           x = Double.parseDouble(textView.getText().toString());
           if (view.getId() == R.id.btn_plus){
+              historyButton.setVisibility(View.GONE);
               operator = '+';
           } else if (view.getId() == R.id.btn_minus){
+              historyButton.setVisibility(View.GONE);
               operator = '-';
           } else if (view.getId() == R.id.btn_multiplication){
+              historyButton.setVisibility(View.GONE);
               operator = '*';
           } else if (view.getId() == R.id.btn_division){
+              historyButton.setVisibility(View.GONE);
               operator = '/';
           }
        } else if (view.getId() == R.id.btn_equal){
+           historyButton.setVisibility(View.VISIBLE);
            y = Double.parseDouble(textView.getText().toString());
            double result = 0;
            switch (operator){
